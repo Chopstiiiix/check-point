@@ -1,4 +1,4 @@
 badge,name,rank,force,station,status
-DEMO001,Demo Officer One,Sergeant,Demo Police Force,Central Station,active
-DEMO002,Demo Officer Two,Constable,Demo Police Force,North Station,suspended
-DEMO003,Demo Officer Three,Inspector,Demo Police Force,South Station,dismissed
+AP/No. 00001,DEMO Officer One,Assistant Superintendent of Police,Nigeria Police Force (DEMO DATA),DEMO Division,active
+F/No. 000002,DEMO Officer Two,Sergeant,Nigeria Police Force (DEMO DATA),DEMO Division,suspended
+F/No. 000003,DEMO Officer Three,Corporal,Nigeria Police Force (DEMO DATA),DEMO Division,dismissed

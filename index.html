@@ -23,19 +23,19 @@
   .retired, .dismissed, .none { background:var(--bad); color:#fff; }
   dl { display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:12px 0 0; } dt { color:var(--mute); }
   .msg { margin-top:12px; } .msg.err { color:var(--bad); } .msg.ok { color:var(--ok); }
-  .note { font-size:13px; color:var(--mute); }
+  .note { font-size:13px; color:var(--mute); } .note a { color:#93c5fd; }
 </style>
 </head>
 <body>
 <main>
   <h1>CHECK POINT</h1>
-  <p class="sub">Verify an officer's badge or force number. Report misconduct.</p>
+  <p class="sub">Verify a Nigeria Police officer's force number. Report misconduct.</p>
 
   <section>
     <form id="lookup">
-      <label for="q">Badge / force number</label>
+      <label for="q">Force number</label>
       <div class="row">
-        <input id="q" required autocomplete="off" placeholder="e.g. DEMO001">
+        <input id="q" required autocomplete="off" placeholder="e.g. AP/No. 12345 or F/No. 123456">
         <button>Check</button>
       </div>
     </form>
@@ -45,7 +45,7 @@
   <section>
     <h2 style="margin:0">File a report</h2>
     <form id="report">
-      <label for="r-badge">Badge / force number</label>
+      <label for="r-badge">Force number</label>
       <input id="r-badge" name="badge" required>
       <label for="r-date">Date of incident</label>
       <input id="r-date" name="incident_date" type="date" required>
@@ -53,10 +53,11 @@
       <input id="r-loc" name="location" required minlength="2" maxlength="200">
       <label for="r-desc">What happened</label>
       <textarea id="r-desc" name="description" rows="6" required minlength="20" maxlength="5000"></textarea>
+      <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button>Submit report</button>
       <div id="r-msg" class="msg" aria-live="polite"></div>
     </form>
-    <p class="note">Reports are stored by CHECK POINT and are not an official complaint. File with your force's official complaints body as well.</p>
+    <p class="note">Reports are stored by CHECK POINT and are <strong>not</strong> an official complaint. Also report to the Nigeria Police Force Complaint Response Unit (CRU): call <a href="tel:09133333785">0913 333 3785</a>, <a href="tel:09133333786">0913 333 3786</a> or <a href="tel:08057000001">0805 700 0001</a>, WhatsApp <a href="https://wa.me/2348057000003">0805 700 0003</a>, or X <a href="https://x.com/PoliceNG_CRU">@PoliceNG_CRU</a>. Serious misconduct can also be petitioned to the Police Service Commission.</p>
   </section>
 </main>
 <script>
@@ -69,13 +70,17 @@ $("lookup").onsubmit = async e => {
   const res = await fetch("/api/officer?q=" + encodeURIComponent(q));
   const o = await res.json();
   out.replaceChildren();
+  if (res.status !== 200 && res.status !== 404) {
+    out.append(Object.assign(document.createElement("p"), {className: "msg err", textContent: o.error}));
+    return;
+  }
   const tag = document.createElement("p");
   tag.innerHTML = '<span class="badge"></span>';
   out.append(tag);
   if (!res.ok) {
     tag.firstChild.className = "badge none";
     tag.firstChild.textContent = "Not found";
-    tag.append(" — this number is not in the register. Ask for ID and note the details.");
+    tag.append(" — this number is not in the register. Politely ask for the officer’s name tag and ID, and note the details.");
     return;
   }
   tag.firstChild.className = "badge " + o.status;
